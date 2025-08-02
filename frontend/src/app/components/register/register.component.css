@@ -1,0 +1,27 @@
+.fullscreen-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.handshake-container {
+  animation: fadeIn 1s ease-in;
+}
+
+.handshake-animation {
+  width: 150px;
+  height: auto;
+  margin-top: 10px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

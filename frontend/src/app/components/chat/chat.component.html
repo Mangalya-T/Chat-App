@@ -1,0 +1,53 @@
+<div class="page-wrapper">
+  <!-- Avatars + Bubbles -->
+  <div class="avatar-scene">
+    <div class="avatar avatar-left">
+      <img src="assests/images/hummingbird from left.png" alt= "User1" />
+    </div>
+    <div class="avatar avatar-right">
+      <img src="assets/avatars/user2.png" alt="User 2" />
+    </div>
+
+    <div class="chat-bubble bubble-left" *ngIf="messages.length > 0">
+      {{ messages[0]?.message }}
+    </div>
+    <div class="chat-bubble bubble-right" *ngIf="messages.length > 1">
+      {{ messages[1]?.message }}
+    </div>
+  </div>
+
+  <!-- Chat UI -->
+  <div class="chat-container-wrapper">
+    <button class="btn logout-btn" (click)="logout()">Logout</button>
+
+    <div class="chat-container">
+      <h2>Welcome, {{ sender }}</h2>
+
+      <h4>Select a user to chat:</h4>
+      <ul class="list-group">
+        <li
+          *ngFor="let user of users"
+          class="list-group-item"
+          [class.active]="receiver === user"
+          (click)="selectReceiver(user)">
+          {{ user }}
+        </li>
+      </ul>
+
+      <div *ngIf="receiver">
+        <h5>Chatting with: <strong>{{ receiver }}</strong></h5>
+      </div>
+
+      <div class="chat-box mt-3">
+        <div *ngFor="let msg of messages">
+          <strong>{{ msg.sender }}:</strong> {{ msg.message }}
+        </div>
+      </div>
+
+      <div class="input-group mt-3">
+        <input [(ngModel)]="message" (keyup.enter)="send()" placeholder="Type a message..." class="form-control" />
+        <button (click)="send()" class="btn btn-beige">Send</button>
+      </div>
+    </div>
+  </div>
+</div>

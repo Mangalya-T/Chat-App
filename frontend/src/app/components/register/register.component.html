@@ -1,0 +1,14 @@
+<div class="fullscreen-center">
+  <div class="container text-center" style="max-width: 400px;">
+    <h2>Register</h2><br><br>
+    <input [(ngModel)]="username" placeholder="Username" class="form-control mb-2" /><br><br>
+    <input [(ngModel)]="password" type="password" placeholder="Password" class="form-control mb-2" /><br><br>
+    <button (click)="register()" class="btn btn-primary">Register</button>
+
+    <!-- 🎉 Handshake animation shown after successful registration -->
+    <div *ngIf="showHandshake" class="handshake-container mt-4">
+      <img src="https://www.bing.com/images/search?view=detailV2&ccid=n7mZePAs&id=885B271DAFF41882798DBBC3F83E730A15269E98&thid=OIP.n7mZePAsdst08w0cuuc7MgHaHa&mediaurl=https%3a%2f%2facegif.com%2fwp-content%2fuploads%2fgifs%2fhandshake-46.gif&exph=500&expw=500&q=gif+" alt="Handshake Animation" class="handshake-animation" />
+
+    </div>
+  </div>
+</div>
